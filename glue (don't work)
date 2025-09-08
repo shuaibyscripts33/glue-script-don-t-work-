@@ -1,0 +1,56 @@
+local glueID = "126334965014080" -- Replace this with your uploaded decal ID for the glue bottle
+local johnID = "106372215865227" -- ID for Telamon's face (John Shedletsky)
+
+
+local Lighting = game:GetService("Lighting")
+if Lighting:FindFirstChild("Sky") then
+Lighting.Sky:Destroy()
+end
+local sky = Instance.new("Sky")
+sky.Parent = Lighting
+sky.SkyboxBk = "rbxassetid://126334965014080
+sky.SkyboxDn = "rbxassetid://126334965014080
+sky.SkyboxFt = "rbxassetid://126334965014080
+sky.SkyboxLf = "rbxassetid://126334965014080sky.SkyboxRt = "rbxassetid://" .. glueID
+sky.SkyboxUp = "rbxassetid://126334965014080
+
+
+for _, v in pairs(workspace:GetDescendants()) do
+if v:IsA("BasePart") then
+for _, face in pairs(Enum.NormalId:GetEnumItems()) do -- Use NormalId for faces
+local decal = Instance.new("Decal")
+decal.Texture = "rbxassetid://126334965014080
+decal.Face = face
+decal.Parent = v
+end
+end
+end
+
+
+local particlePart = Instance.new("Part")
+particlePart.Name = "ParticlePart"
+particlePart.Anchored = true
+particlePart.Position = Vector3.new(0, 10, 0) -- Position it somewhere visible
+particlePart.Transparency = 1 -- Make the part invisible
+particlePart.Parent = workspace
+
+local emitter = Instance.new("ParticleEmitter")
+emitter.Texture = "rbxassetid://" .. johnID
+emitter.Lifetime = NumberRange.new(5, 10)
+emitter.Rate = 50 -- Emit 50 particles per second
+emitter.Speed = NumberRange.new(5, 15)
+emitter.SpreadAngle = Vector2.new(360, 360) -- Spread in all directions
+emitter.Enabled = true
+emitter.Parent = particlePart
+
+
+local StarterGui = game:GetService("StarterGui")
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "MainMenuGui"
+local imageLabel = Instance.new("ImageLabel")
+imageLabel.Image = "rbxassetid://" .. glueID
+imageLabel.Size = UDim2.new(1, 0, 1, 0)
+imageLabel.BackgroundTransparency = 0
+imageLabel.Parent = screenGui
+screenGui.Parent = StarterGui
+
